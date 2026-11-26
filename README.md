@@ -36,11 +36,12 @@ python3.12 -m venv .venv
 ./run_all.sh
 ```
 
-`run_all.sh` runs three steps:
+`run_all.sh` runs four steps:
 
 1. `scripts/real_data_tests.py` applies both tests to real history (about 10 seconds).
 2. `scripts/simulations.py` runs the simulation scoring (about 3 seconds).
-3. `scripts/check_essay_numbers.py` compares every essay number with the outputs, writes `output/essay_numbers.md`, and exits non-zero if any number does not reproduce.
+3. `scripts/make_exhibit2.py` draws Exhibit 2.
+4. `scripts/check_essay_numbers.py` compares every essay number with the outputs, writes `output/essay_numbers.md`, and exits non-zero if any number does not reproduce.
 
 All randomness comes from `numpy.random.default_rng(20261126)`.
 
@@ -51,7 +52,8 @@ All randomness comes from `numpy.random.default_rng(20261126)`.
 | `scripts/panel.py` | Reads the HCAI files and builds the measure. Sample: general acute hospitals, not Kaiser, full-year reports, net patient revenue > 0, giving 314 hospitals and 2,613 hospital-years. Also builds the ownership groups. |
 | `scripts/noise_model.py` | Computes year-demeaned, winsorised log growth (2,277 observations, 310 hospitals) and the noise decomposition. It shrinks each hospital's variance toward its ownership group × bed-size pool, giving 295 study hospitals, and sets σ<sub>u</sub>² = 0.90 × shrunk variance ÷ 2. It also derives the trend distribution: median 1.87%, SD 2.89 points. |
 | `scripts/real_data_tests.py` | Applies both tests to every hospital-year. Also computes the repeat rates, the Exhibit 1 backtest, noise by size and level persistence. |
-| `scripts/simulations.py` | Scores the tests against simulated truth: 277 hospitals with baseline cost and Medi-Cal data, 4,000 draws. Builds Exhibit 2. |
+| `scripts/simulations.py` | Scores the tests against simulated truth: 277 hospitals with baseline cost and Medi-Cal data, 4,000 draws. Builds the supplementary table of 100 simulated hospitals. |
+| `scripts/make_exhibit2.py` | Draws Exhibit 2 as a horizontal bar chart (`output/exhibit2_repeat.svg`) from `output/exhibit2_repeat.csv`. Standard library only. |
 | `scripts/check_essay_numbers.py` | Checks the essay's numbers against the outputs. |
 
 ## Essay numbers and where they come from
@@ -75,9 +77,10 @@ The scripts in this table are under `scripts/`, and the output files are under `
 | True overspenders caught in a single year: fairer test 6, one-year test 16 (of about 29) | 5.5 / 16.3 of 28.6 | `simulations.py` | `scoring.rules[…].true_positive_share` |
 | An 11-point band would be needed for the largest fifth of hospitals | 11.0 points | `real_data_tests.py` | `noise_by_size.csv`, last row |
 | Exhibit 1, the backtest by long-run trend: rows of 40 / 27 / 48 / 166 hospitals, flagged at least once 100 / 100 / 100 / 98% by the one-year test vs 93 / 63 / 31 / 26% by the fairer test | identical | `real_data_tests.py` | `exhibit1_backtest.csv` |
-| Exhibit 2, 100 simulated hospitals in a year: wrongly flagged, caught and PPV for each test | 28 / 16 / 37% vs 3 / 6 / 66% | `simulations.py` | `exhibit2_simulated_100_hospitals.csv` |
+| Exhibit 2, "A year over the target is less likely than other years to be followed by another": of 1,947 consecutive-year pairs at 295 hospitals, 33% of the 831 over-target years were followed by another year over, vs 51% of years not over (31% vs 49% with the pandemic years excluded) | identical | `real_data_tests.py`, `make_exhibit2.py` | `exhibit2_repeat.csv`, `exhibit2_repeat.svg` |
+| Supplementary table (not an exhibit), 100 simulated hospitals in a year: wrongly flagged, caught and PPV for each test | 28 / 16 / 37% vs 3 / 6 / 66% | `simulations.py` | `supplementary_simulated_100_hospitals.csv` |
 
-`output/essay_numbers.md` is the checker's full table: 28 of 28 numbers reproduce.
+`output/essay_numbers.md` is the checker's full table: 31 of 31 numbers reproduce.
 
 ## Definitions
 

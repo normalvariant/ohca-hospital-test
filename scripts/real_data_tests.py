@@ -1,7 +1,7 @@
 """Checks on real data: the one-year test and the fairer test applied to past HCAI data, the repeat
 rate of over-target years, the backtest by long-run trend (Exhibit 1), noise by size, and level persistence.
 
-Writes output/real_data_results.json, output/exhibit1_backtest.csv, output/noise_by_size.csv.
+Writes output/real_data_results.json, output/exhibit1_backtest.csv, output/exhibit2_repeat.csv, output/noise_by_size.csv.
 """
 from __future__ import annotations
 
@@ -114,6 +114,14 @@ def main():
                        below_target_next=round(float((over.b < over.t).mean()), 4),
                        xpan_n_pairs=int(len(Px)), xpan_over_next_given_over=round(float((ox.b > ox.t).mean()), 4),
                        xpan_over_next_given_not=round(float((nx.b > nx.t).mean()), 4))
+
+    # Exhibit 2: "A year over the target is less likely than other years to be followed by another"
+    ex2 = [{"This year": "Over the target", "Years": int(len(over)), "Share followed by a year over the target": R["repeat"]["over_next_given_over"],
+            "Years, pandemic years excluded": int(len(ox)), "Share, pandemic years excluded": R["repeat"]["xpan_over_next_given_over"]},
+           {"This year": "Not over the target", "Years": int(len(notover)), "Share followed by a year over the target": R["repeat"]["over_next_given_not"],
+            "Years, pandemic years excluded": int(len(nx)), "Share, pandemic years excluded": R["repeat"]["xpan_over_next_given_not"]}]
+    pd.DataFrame(ex2).to_csv(panel.OUT / "exhibit2_repeat.csv", index=False)
+    R["exhibit2_repeat"] = dict(pairs=int(len(P)), hospitals=int(P.f.nunique()), rows=ex2)
 
     # ---- 3. fail rate one point under target (analytic, each hospital's own sigma_u); and on non-pandemic years only
     su = np.sqrt(hs.su2.values)

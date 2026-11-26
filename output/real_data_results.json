@@ -78,6 +78,26 @@
   "xpan_over_next_given_over": 0.3067,
   "xpan_over_next_given_not": 0.4917
  },
+ "exhibit2_repeat": {
+  "pairs": 1947,
+  "hospitals": 295,
+  "rows": [
+   {
+    "This year": "Over the target",
+    "Years": 831,
+    "Share followed by a year over the target": 0.3333,
+    "Years, pandemic years excluded": 300,
+    "Share, pandemic years excluded": 0.3067
+   },
+   {
+    "This year": "Not over the target",
+    "Years": 1116,
+    "Share followed by a year over the target": 0.5108,
+    "Years, pandemic years excluded": 539,
+    "Share, pandemic years excluded": 0.4917
+   }
+  ]
+ },
  "fail_1pt_under": {
   "mean_over_hospitals": 0.4616,
   "at_median_sigma_u": 0.4642,

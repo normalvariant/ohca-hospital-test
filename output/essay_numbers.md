@@ -26,5 +26,8 @@
 | Exhibit 1: 0-1 point over (hospitals / one-year / fairer) | 27 / 100% / 63% | 27 / 100% / 63% | yes | `scripts/real_data_tests.py` | `output/exhibit1_backtest.csv` |
 | Exhibit 1: 0-1 point under (hospitals / one-year / fairer) | 48 / 100% / 31% | 48 / 100% / 31% | yes | `scripts/real_data_tests.py` | `output/exhibit1_backtest.csv` |
 | Exhibit 1: More than 1 point under (hospitals / one-year / fairer) | 166 / 98% / 26% | 166 / 98% / 26% | yes | `scripts/real_data_tests.py` | `output/exhibit1_backtest.csv` |
-| Exhibit 2: OHCA proposed one-year test (wrongly flagged / caught / PPV) | 28 / 16 / 37% | 28 / 16 / 37% | yes | `scripts/simulations.py` | `output/exhibit2_simulated_100_hospitals.csv` |
-| Exhibit 2: Fairer test (95% band or 3-year check) (wrongly flagged / caught / PPV) | about 3 / 6 / 66% | 3 / 6 / 66% | yes | `scripts/simulations.py` | `output/exhibit2_simulated_100_hospitals.csv` |
+| Exhibit 2: consecutive-year pairs / hospitals | 1,947 / 295 | 1,947 / 295 | yes | `scripts/real_data_tests.py` | `output/exhibit2_repeat.csv` |
+| Exhibit 2: Over the target (years / followed by a year over / pandemic years excluded) | 831 / 33% / 31% | 831 / 33% / 31% | yes | `scripts/real_data_tests.py` | `output/exhibit2_repeat.csv` |
+| Exhibit 2: Not over the target (years / followed by a year over / pandemic years excluded) | 1,116 / 51% / 49% | 1,116 / 51% / 49% | yes | `scripts/real_data_tests.py` | `output/exhibit2_repeat.csv` |
+| Supplementary table: OHCA proposed one-year test (wrongly flagged / caught / PPV) | 28 / 16 / 37% | 28 / 16 / 37% | yes | `scripts/simulations.py` | `output/supplementary_simulated_100_hospitals.csv` |
+| Supplementary table: Fairer test (95% band or 3-year check) (wrongly flagged / caught / PPV) | about 3 / 6 / 66% | 3 / 6 / 66% | yes | `scripts/simulations.py` | `output/supplementary_simulated_100_hospitals.csv` |

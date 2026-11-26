@@ -55,14 +55,22 @@ for (lab, n, d, f), t in zip(ex1, bt["table"]):
                  f"{t['Hospitals']} / {pct(t['OHCA proposed (flagged at least once)'])} / {pct(t['Fairer test (flagged at least once)'])}",
                  "real_data_tests.py", "output/exhibit1_backtest.csv"))
 
-with open(OUT / "exhibit2_simulated_100_hospitals.csv") as fh:
+with open(OUT / "exhibit2_repeat.csv") as fh:
     ex2 = list(csv.DictReader(fh))
-for r in ex2:
-    rows.append((f"Exhibit 2: {r['Test']} (wrongly flagged / caught / PPV)",
-                 "28 / 16 / 37%" if r["Test"].startswith("OHCA") else "about 3 / 6 / 66%",
-                 f"{round(float(r['Wrongly flagged (per 100)']))} / {round(float(r['True overspenders caught (per 100)']))} / {pct(float(r['Share of flags that are right (PPV)']))}",
-                 "simulations.py", "output/exhibit2_simulated_100_hospitals.csv"))
+e2 = R["exhibit2_repeat"]
+rows.append(("Exhibit 2: consecutive-year pairs / hospitals", "1,947 / 295", f"{e2['pairs']:,} / {e2['hospitals']}", "real_data_tests.py", "output/exhibit2_repeat.csv"))
+for r, (essay_n, essay_s, essay_x) in zip(ex2, (("831", "33%", "31%"), ("1,116", "51%", "49%"))):
+    rows.append((f"Exhibit 2: {r['This year']} (years / followed by a year over / pandemic years excluded)", f"{essay_n} / {essay_s} / {essay_x}",
+                 f"{int(r['Years']):,} / {pct(float(r['Share followed by a year over the target']))} / {pct(float(r['Share, pandemic years excluded']))}",
+                 "real_data_tests.py", "output/exhibit2_repeat.csv"))
 
+with open(OUT / "supplementary_simulated_100_hospitals.csv") as fh:
+    sup = list(csv.DictReader(fh))
+for r in sup:
+    rows.append((f"Supplementary table: {r['Test']} (wrongly flagged / caught / PPV)",
+                 "28 / 16 / 37%" if r["Test"].startswith("OHCA") else "about 3 / 6 / 66%",
+                 f"{half_up(float(r['Wrongly flagged (per 100)']))} / {half_up(float(r['True overspenders caught (per 100)']))} / {pct(float(r['Share of flags that are right (PPV)']))}",
+                 "simulations.py", "output/supplementary_simulated_100_hospitals.csv"))
 
 def same(a, b):
     return a.replace("about ", "").replace(",", "") == b.replace(",", "")

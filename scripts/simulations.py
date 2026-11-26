@@ -4,7 +4,7 @@ Each simulated hospital gets a persistent trend tau ~ N(median hospital trend, s
 observed growth = tau + (u_t - u_{t-1}) [+ eta_t], with each real hospital's own shrunken sigma_u (and sigma_eta).
 A hospital is truly over when tau > 3.5%. 4,000 draws; numpy default_rng seed 20261126.
 
-Writes output/simulation_results.json and output/exhibit2_simulated_100_hospitals.csv.
+Writes output/simulation_results.json and output/supplementary_simulated_100_hospitals.csv.
 """
 from __future__ import annotations
 
@@ -67,7 +67,7 @@ def main():
                                         share_truly_over=float(over.mean()), ppv=float((flag & over).sum() / max(flag.sum(), 1)))
     R["scoring"] = dict(hospitals=n, rules=I7)
 
-    # ---- Exhibit 2: per 100 hospitals in a typical simulated year (u-only error model, as in the essay)
+    # ---- Supplementary table: per 100 hospitals in a typical simulated year (u-only error model, as in the essay)
     rows = []
     for lab, k in (("OHCA proposed one-year test", "u_only | one-year test (OHCA proposed)"),
                    ("Fairer test (95% band or 3-year check)", "u_only | fairer test: 1-yr at 95% OR 3-yr cumulative at 95%")):
@@ -76,8 +76,8 @@ def main():
                      "Wrongly flagged (per 100)": round(r["false_positive_share"] * 100, 1),
                      "True overspenders caught (per 100)": round(r["true_positive_share"] * 100, 1),
                      "Share of flags that are right (PPV)": round(r["ppv"], 3)})
-    pd.DataFrame(rows).to_csv(panel.OUT / "exhibit2_simulated_100_hospitals.csv", index=False)
-    R["exhibit2"] = rows
+    pd.DataFrame(rows).to_csv(panel.OUT / "supplementary_simulated_100_hospitals.csv", index=False)
+    R["supplementary_simulated_100"] = rows
     (panel.OUT / "simulation_results.json").write_text(json.dumps(R, indent=1, default=float))
     print(json.dumps(R, indent=1, default=float))
 
