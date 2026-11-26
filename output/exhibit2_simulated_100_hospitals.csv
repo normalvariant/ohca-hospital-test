@@ -1,0 +1,3 @@
+Test,Truly over target (per 100),Wrongly flagged (per 100),True overspenders caught (per 100),Share of flags that are right (PPV)
+OHCA proposed one-year test,28.6,27.7,16.3,0.37
+Fairer test (95% band or 3-year check),28.6,2.9,5.5,0.659

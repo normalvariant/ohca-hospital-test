@@ -1,0 +1,100 @@
+# OHCA hospital spending-growth test: public-data replication
+
+This repository reproduces the numbers in an essay on California's Office of Health Care Affordability (OHCA) hospital spending-growth test. Using public HCAI annual hospital disclosure reports for FY2016-17 to FY2024-25, it builds an all-payer stand-in for OHCA's growth measure: net patient revenue per case-mix-adjusted, outpatient-adjusted discharge. It then splits each hospital's year-to-year growth into a persistent trend and level noise that reverses the next year.
+
+With that split it compares two tests:
+
+- **OHCA's proposed one-year test.** A hospital fails any year its growth exceeds the target: 3.5%, or 1.8% for Stanford Health Care, which is on OHCA's high-cost list.
+- **A fairer test.** It flags a year only when growth beats the target by more than 1.645 × √2 × the hospital's own level noise (one-sided 95%), or when three-year cumulative growth does.
+
+Both tests are applied to real history, and both are scored against simulated hospitals whose true trend is known.
+
+## Data
+
+All inputs are public and included under `data/raw/` (7.8 MB). SHA-256 checksums are in `data/SHA256SUMS`.
+
+| Folder | Files | Source |
+|---|---|---|
+| `hcai_annual_selected/` | `hadr-*.xls(x)`, FY2016-17 to FY2024-25 | HCAI Hospital Annual Financial Disclosure Report, selected data: <https://data.chhs.ca.gov/dataset/ea0c8ca9-023e-46a3-b95b-b9d4ab8ec195> (direct links in `scripts/download_data.py`) |
+| `hcai_case_mix/` | `casemixindex_1996_2025.xlsx` | HCAI Case Mix Index: <https://data.chhs.ca.gov/dataset/case-mix-index> |
+| `dhcs_hqaf/` | HQAF VII and VIII fee and payment models | DHCS Hospital Quality Assurance Fee program: <https://www.dhcs.ca.gov/providers-partners/hospital-quality-assurance-fee-program-hqaf/> |
+
+The HQAF files are used for one thing only: the public-hospital type. That type puts two district-run nonprofits into the "public: county/state" pooling group when each hospital's noise is pooled.
+
+To fetch the HCAI files again and check them against the checksums, run `python -I scripts/download_data.py --force`.
+
+## Requirements
+
+- Python 3.12
+- The packages in `requirements.txt`: numpy 2.5.5, pandas 3.1.1, scipy 1.18.1, openpyxl 3.1.5, xlrd 2.0.2
+
+## Reproduce
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -I -m pip install -r requirements.txt
+./run_all.sh
+```
+
+`run_all.sh` runs three steps:
+
+1. `scripts/real_data_tests.py` applies both tests to real history (about 10 seconds).
+2. `scripts/simulations.py` runs the simulation scoring (about 3 seconds).
+3. `scripts/check_essay_numbers.py` compares every essay number with the outputs, writes `output/essay_numbers.md`, and exits non-zero if any number does not reproduce.
+
+All randomness comes from `numpy.random.default_rng(20261126)`.
+
+### Scripts
+
+| Script | Does |
+|---|---|
+| `scripts/panel.py` | Reads the HCAI files and builds the measure. Sample: general acute hospitals, not Kaiser, full-year reports, net patient revenue > 0, giving 314 hospitals and 2,613 hospital-years. Also builds the ownership groups. |
+| `scripts/noise_model.py` | Computes year-demeaned, winsorised log growth (2,277 observations, 310 hospitals) and the noise decomposition. It shrinks each hospital's variance toward its ownership group × bed-size pool, giving 295 study hospitals, and sets σ<sub>u</sub>² = 0.90 × shrunk variance ÷ 2. It also derives the trend distribution: median 1.87%, SD 2.89 points. |
+| `scripts/real_data_tests.py` | Applies both tests to every hospital-year. Also computes the repeat rates, the Exhibit 1 backtest, noise by size and level persistence. |
+| `scripts/simulations.py` | Scores the tests against simulated truth: 277 hospitals with baseline cost and Medi-Cal data, 4,000 draws. Builds Exhibit 2. |
+| `scripts/check_essay_numbers.py` | Checks the essay's numbers against the outputs. |
+
+## Essay numbers and where they come from
+
+The scripts in this table are under `scripts/`, and the output files are under `output/`.
+
+| Essay number | Reproduced | Script | Output |
+|---|---|---|---|
+| 291 of 295 hospitals flagged at least once by the one-year test | 291 of 295 | `real_data_tests.py` | `real_data_results.json` → `hospitals_flagged_at_least_once.draft` |
+| 970 of 2,255 hospital-years flagged (43%) | 970 of 2,255 (43.0%) | `real_data_tests.py` | `flag_rates.draft` |
+| 39% excluding the pandemic years | 556 of 1,412 (39.4%) | `real_data_tests.py` | `flag_rates_excl_pandemic_years.draft` |
+| 28 of 100 not-over hospitals wrongly flagged in a year (fairer test: about 3) | 27.7 / 2.9 | `simulations.py` | `simulation_results.json` → `scoring.rules["u_only \| …"].false_positive_share` |
+| 37% of one-year flags are right (fairer test: 66%) | 0.370 / 0.659 | `simulations.py` | `scoring.rules[…].ppv` |
+| 46% fail rate for a hospital 1 point under target | 46.2% (45% on non-pandemic years) | `real_data_tests.py` | `fail_1pt_under` |
+| 33% vs 51% over target again next year | 33.3% vs 51.1% | `real_data_tests.py` | `repeat` |
+| 831 over-target years, 1,947 consecutive-year pairs | 831; 1,947 | `real_data_tests.py` | `repeat.n_over`, `repeat.n_pairs` |
+| r = 0.94, year-to-year, for the level of revenue per adjusted stay | 0.939 | `real_data_tests.py` | `level_correlation.r` |
+| Fairer test flags 8% of hospital-years | 190 of 2,255 (8.4%) | `real_data_tests.py` | `flag_rates.comb` |
+| Fairer test catches 37 of 40 persistent overspenders (23 of 40 with the pandemic years set aside) | 37 of 40; 23 of 40 | `real_data_tests.py` | `exhibit1_backtest.over_by_1pt` |
+| Fairer test catches 26 of 29 hospitals more than 2 points over | 26 of 29 | `real_data_tests.py` | `exhibit1_backtest.over_by_2pt` |
+| True overspenders caught in a single year: fairer test 6, one-year test 16 (of about 29) | 5.5 / 16.3 of 28.6 | `simulations.py` | `scoring.rules[…].true_positive_share` |
+| An 11-point band would be needed for the largest fifth of hospitals | 11.0 points | `real_data_tests.py` | `noise_by_size.csv`, last row |
+| Exhibit 1, the backtest by long-run trend: rows of 40 / 27 / 48 / 166 hospitals, flagged at least once 100 / 100 / 100 / 98% by the one-year test vs 93 / 63 / 31 / 26% by the fairer test | identical | `real_data_tests.py` | `exhibit1_backtest.csv` |
+| Exhibit 2, 100 simulated hospitals in a year: wrongly flagged, caught and PPV for each test | 28 / 16 / 37% vs 3 / 6 / 66% | `simulations.py` | `exhibit2_simulated_100_hospitals.csv` |
+
+`output/essay_numbers.md` is the checker's full table: 28 of 28 numbers reproduce.
+
+## Definitions
+
+- **Pandemic years.** Growth ending in FY2019-20, FY2020-21 or FY2021-22.
+- **Excluding the pandemic years, for the fairer test.** No pandemic year can be flagged, and neither can any three-year window that touches one. On that basis the fairer test flags 47 of the 1,412 non-pandemic hospital-years (3.3%) and 38 hospitals.
+- **"Over target" in the repeat comparison.** Growth is rounded to 0.1 point, as it was charted. Without rounding there are 834 over-target years, and the rates are 33% and 51% either way.
+- **Exhibit 1 trend.** Annualised log growth from a hospital's first to last year, for the 281 hospitals with seven or more years of data. Its own noise is about 1.4 points.
+
+## Known limits
+
+- **All-payer stand-in.** OHCA measures growth per payer type, by market, and weights inpatient and outpatient care separately. This repository uses all-payer net patient revenue per case-mix-adjusted, outpatient-adjusted discharge from the HCAI annual reports, so results could differ in either direction. Each payer type alone is noisier.
+- **Pandemic years included.** The headline figures include FY2019-20 to FY2021-22. Pandemic-excluded figures are reported alongside them.
+- **Projections, not OHCA findings.** "Would fail" counts project OHCA's proposed one-year test onto past data.
+- **Simulation assumptions.** The simulations assume normally distributed noise and a normal distribution of true trends.
+- **Random-number stream.** The simulations use seed 20261126 on a stream that runs only these analyses. Simulated rates can therefore differ from the original analysis run in the third decimal place. Every rounded figure above reproduces.
+- **Kaiser excluded.** Kaiser hospitals are left out, because OHCA measures Kaiser as an integrated system.
+
+## License
+
+MIT. See `LICENSE`.

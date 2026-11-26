@@ -1,0 +1,187 @@
+{
+ "sample": {
+  "hospital_years": 2613,
+  "hospitals": 314,
+  "growth_obs": 2277,
+  "growth_hospitals": 310,
+  "cmi_match_rate": 0.9996172981247609
+ },
+ "shrinkage": {
+  "prior_df": 2.249949931917552,
+  "share_within_var_level_noise": 0.8984861302466436,
+  "hospitals": 295,
+  "cells": 15,
+  "sigma_u_median": 0.07870015161371838,
+  "median_trend": 0.018718730758135793,
+  "signal_sd": 0.02887840037791495
+ },
+ "study_hospitals": 295,
+ "flag_rates": {
+  "draft": {
+   "flagged": 970,
+   "of": 2255,
+   "share": 0.4302
+  },
+  "fix1": {
+   "flagged": 101,
+   "of": 2255,
+   "share": 0.0448
+  },
+  "fix2": {
+   "flagged": 116,
+   "of": 1641,
+   "share": 0.0707
+  },
+  "comb": {
+   "flagged": 190,
+   "of": 2255,
+   "share": 0.0843
+  },
+  "comb_xpan": {
+   "flagged": 47,
+   "of": 2255,
+   "share": 0.0208
+  }
+ },
+ "flag_rates_excl_pandemic_years": {
+  "draft": {
+   "flagged": 556,
+   "of": 1412,
+   "share": 0.3938
+  },
+  "comb": {
+   "flagged": 91,
+   "of": 1412,
+   "share": 0.0644
+  }
+ },
+ "hospitals_flagged_at_least_once": {
+  "draft": 291,
+  "fix1": 89,
+  "fix2": 72,
+  "comb": 114,
+  "comb_xpan": 38
+ },
+ "hospitals_flagged_at_least_once_excl_pandemic_years": {
+  "draft": 270,
+  "comb": 66
+ },
+ "repeat": {
+  "n_pairs": 1947,
+  "n_over": 831,
+  "n_over_unrounded_growth": 834,
+  "over_next_given_over": 0.3333,
+  "over_next_given_not": 0.5108,
+  "not_over_next": 0.6667,
+  "below_target_next": 0.6606,
+  "xpan_n_pairs": 839,
+  "xpan_over_next_given_over": 0.3067,
+  "xpan_over_next_given_not": 0.4917
+ },
+ "fail_1pt_under": {
+  "mean_over_hospitals": 0.4616,
+  "at_median_sigma_u": 0.4642,
+  "excl_pandemic_years_statewide": 0.4471,
+  "sigma_u_excl_pandemic_pct": 5.32
+ },
+ "lag1_correlation": {
+  "year_demeaned_B": -0.3481,
+  "excl_pandemic": -0.2199
+ },
+ "level_correlation": {
+  "r": 0.9388,
+  "n_pairs": 2255,
+  "n_hosp": 295
+ },
+ "noise_by_size": [
+  {
+   "discharges": "18-1,752",
+   "hospitals": 56,
+   "median_sigma_u_pct": 10.45,
+   "band_95_pts": 24.3,
+   "p_fail_1pt_under": 0.473
+  },
+  {
+   "discharges": "1,752-4,577",
+   "hospitals": 56,
+   "median_sigma_u_pct": 8.83,
+   "band_95_pts": 20.5,
+   "p_fail_1pt_under": 0.468
+  },
+  {
+   "discharges": "4,577-9,730",
+   "hospitals": 55,
+   "median_sigma_u_pct": 6.26,
+   "band_95_pts": 14.6,
+   "p_fail_1pt_under": 0.455
+  },
+  {
+   "discharges": "9,730-16,271",
+   "hospitals": 56,
+   "median_sigma_u_pct": 5.72,
+   "band_95_pts": 13.3,
+   "p_fail_1pt_under": 0.451
+  },
+  {
+   "discharges": "16,271-46,833",
+   "hospitals": 56,
+   "median_sigma_u_pct": 4.71,
+   "band_95_pts": 11.0,
+   "p_fail_1pt_under": 0.44
+  }
+ ],
+ "exhibit1_backtest": {
+  "hospitals": 281,
+  "median_trend_noise_pts": 1.36,
+  "table": [
+   {
+    "True trend over the period": "More than 1 point a year over target",
+    "Hospitals": 40,
+    "OHCA proposed (flagged at least once)": 1.0,
+    "Fairer test (flagged at least once)": 0.925,
+    "Fairer test, pandemic years set aside": 0.575,
+    "Average flags, OHCA proposed": 4.6,
+    "Average flags, fairer test": 2.2
+   },
+   {
+    "True trend over the period": "0-1 point over",
+    "Hospitals": 27,
+    "OHCA proposed (flagged at least once)": 1.0,
+    "Fairer test (flagged at least once)": 0.63,
+    "Fairer test, pandemic years set aside": 0.148,
+    "Average flags, OHCA proposed": 3.9,
+    "Average flags, fairer test": 1.0
+   },
+   {
+    "True trend over the period": "0-1 point under",
+    "Hospitals": 48,
+    "OHCA proposed (flagged at least once)": 1.0,
+    "Fairer test (flagged at least once)": 0.312,
+    "Fairer test, pandemic years set aside": 0.083,
+    "Average flags, OHCA proposed": 3.7,
+    "Average flags, fairer test": 0.4
+   },
+   {
+    "True trend over the period": "More than 1 point under",
+    "Hospitals": 166,
+    "OHCA proposed (flagged at least once)": 0.982,
+    "Fairer test (flagged at least once)": 0.259,
+    "Fairer test, pandemic years set aside": 0.042,
+    "Average flags, OHCA proposed": 2.9,
+    "Average flags, fairer test": 0.3
+   }
+  ],
+  "over_by_1pt": {
+   "hospitals": 40,
+   "fairer_caught": 37,
+   "draft_caught": 40,
+   "fairer_caught_excl_pandemic": 23,
+   "mean_year_first_flag_fairer": 3.97
+  },
+  "over_by_2pt": {
+   "hospitals": 29,
+   "fairer_caught": 26,
+   "draft_caught": 29
+  }
+ }
+}

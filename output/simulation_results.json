@@ -1,0 +1,120 @@
+{
+ "seed": 20261126,
+ "target": 0.035,
+ "reps": 4000,
+ "truth": {
+  "median_trend": 0.018718730758135793,
+  "signal_sd": 0.02887840037791495
+ },
+ "fail_1pt_under_simulated": {
+  "u_only": {
+   "false_flag_1pt": 0.46228813559322035,
+   "hospitals": 295
+  },
+  "u_plus_eta": {
+   "false_flag_1pt": 0.4640652542372881,
+   "hospitals": 295
+  }
+ },
+ "scoring": {
+  "hospitals": 277,
+  "rules": {
+   "u_only | one-year test (OHCA proposed)": {
+    "false_positive_share": 0.27742418772563177,
+    "false_negative_share": 0.1236019855595668,
+    "true_positive_share": 0.16263176895306858,
+    "share_flagged": 0.44005595667870034,
+    "share_truly_over": 0.2862337545126354,
+    "ppv": 0.369570656833107
+   },
+   "u_only | 1-yr at 95% confidence": {
+    "false_positive_share": 0.021084837545126352,
+    "false_negative_share": 0.2651976534296029,
+    "true_positive_share": 0.021036101083032492,
+    "share_flagged": 0.04212093862815885,
+    "share_truly_over": 0.2862337545126354,
+    "ppv": 0.4994214698950075
+   },
+   "u_only | fairer test: 1-yr at 95% OR 3-yr cumulative at 95%": {
+    "false_positive_share": 0.028584837545126352,
+    "false_negative_share": 0.23091696750902527,
+    "true_positive_share": 0.05531678700361011,
+    "share_flagged": 0.08390162454873647,
+    "share_truly_over": 0.2862337545126354,
+    "ppv": 0.6593053150178028
+   },
+   "u_only | 1-yr at 90% confidence": {
+    "false_positive_share": 0.04437454873646209,
+    "false_negative_share": 0.24702346570397113,
+    "true_positive_share": 0.039210288808664256,
+    "share_flagged": 0.08358483754512636,
+    "share_truly_over": 0.2862337545126354,
+    "ppv": 0.46910767503131345
+   },
+   "u_only | fairer test: 1-yr at 90% OR 3-yr cumulative at 90%": {
+    "false_positive_share": 0.05948104693140794,
+    "false_negative_share": 0.19925451263537905,
+    "true_positive_share": 0.08697924187725632,
+    "share_flagged": 0.14646028880866427,
+    "share_truly_over": 0.2862337545126354,
+    "ppv": 0.5938759412859415
+   },
+   "u_plus_eta | one-year test (OHCA proposed)": {
+    "false_positive_share": 0.28133935018050543,
+    "false_negative_share": 0.12413898916967508,
+    "true_positive_share": 0.16179693140794224,
+    "share_flagged": 0.44313628158844764,
+    "share_truly_over": 0.28593592057761735,
+    "ppv": 0.36511777105673177
+   },
+   "u_plus_eta | 1-yr at 95% confidence": {
+    "false_positive_share": 0.021593862815884476,
+    "false_negative_share": 0.2651326714801444,
+    "true_positive_share": 0.020803249097472925,
+    "share_flagged": 0.0423971119133574,
+    "share_truly_over": 0.28593592057761735,
+    "ppv": 0.4906760899182561
+   },
+   "u_plus_eta | fairer test: 1-yr at 95% OR 3-yr cumulative at 95%": {
+    "false_positive_share": 0.03028610108303249,
+    "false_negative_share": 0.23581317689530687,
+    "true_positive_share": 0.05012274368231047,
+    "share_flagged": 0.08040884476534296,
+    "share_truly_over": 0.28593592057761735,
+    "ppv": 0.6233486356952846
+   },
+   "u_plus_eta | 1-yr at 90% confidence": {
+    "false_positive_share": 0.045629963898916964,
+    "false_negative_share": 0.2474990974729242,
+    "true_positive_share": 0.03843682310469314,
+    "share_flagged": 0.0840667870036101,
+    "share_truly_over": 0.28593592057761735,
+    "ppv": 0.4572177012432096
+   },
+   "u_plus_eta | fairer test: 1-yr at 90% OR 3-yr cumulative at 90%": {
+    "false_positive_share": 0.06264440433212996,
+    "false_negative_share": 0.20493140794223827,
+    "true_positive_share": 0.08100451263537906,
+    "share_flagged": 0.14364891696750903,
+    "share_truly_over": 0.28593592057761735,
+    "ppv": 0.5639061842262335
+   }
+  }
+ },
+ "exhibit2": [
+  {
+   "Test": "OHCA proposed one-year test",
+   "Truly over target (per 100)": 28.6,
+   "Wrongly flagged (per 100)": 27.7,
+   "True overspenders caught (per 100)": 16.3,
+   "Share of flags that are right (PPV)": 0.37
+  },
+  {
+   "Test": "Fairer test (95% band or 3-year check)",
+   "Truly over target (per 100)": 28.6,
+   "Wrongly flagged (per 100)": 2.9,
+   "True overspenders caught (per 100)": 5.5,
+   "Share of flags that are right (PPV)": 0.659
+  }
+ ]
+}
