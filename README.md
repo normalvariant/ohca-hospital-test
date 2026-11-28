@@ -21,7 +21,13 @@ All inputs are public and included under `data/raw/` (7.8 MB). SHA-256 checksums
 
 The HQAF files are used for one thing only: the public-hospital type. That type puts two district-run nonprofits into the "public: county/state" pooling group when each hospital's noise is pooled.
 
-To fetch the HCAI files again and check them against the checksums, run `python -I scripts/download_data.py --force`.
+To fetch the HCAI files again and check them against the checksums, run `.venv/bin/python -I scripts/download_data.py --force`. The case-mix and HQAF files have no stable direct link, so the script names the page to download each one from by hand. As of November 2026 the CHHS portal refuses scripted downloads (HTTP 403), so the script may fail. If it does, download each file in a browser from the links in `scripts/download_data.py` and run the script without `--force` to check the checksums. All nine HCAI files downloaded this way matched `data/SHA256SUMS` on 27 November 2026.
+
+### Policy sources
+
+- OHCA home page: <https://hcai.ca.gov/affordability/ohca/>
+- OHCA statutes and regulations, including the statewide spending target and its enforcement: <https://hcai.ca.gov/about/laws-regulations/#health-care-affordability>
+- OHCA draft Spending Target Performance Measurement Manual (dated 10/8/2026), which sets out how performance against the target is measured: <https://hcai.ca.gov/document/draft-text-of-spending-target-performance-measurement-manual-dated-10-8-2026/>
 
 ## Requirements
 
@@ -30,11 +36,17 @@ To fetch the HCAI files again and check them against the checksums, run `python 
 
 ## Reproduce
 
+From a clean checkout:
+
 ```bash
+git clone https://github.com/normalvariant/ohca-hospital-test.git
+cd ohca-hospital-test
 python3.12 -m venv .venv
 .venv/bin/python -I -m pip install -r requirements.txt
 ./run_all.sh
 ```
+
+The whole run takes about 15 seconds. No network access is needed, because the inputs are in `data/raw/`.
 
 `run_all.sh` runs four steps:
 
@@ -44,6 +56,22 @@ python3.12 -m venv .venv
 4. `scripts/check_essay_numbers.py` compares every essay number with the outputs, writes `output/essay_numbers.md`, and exits non-zero if any number does not reproduce.
 
 All randomness comes from `numpy.random.default_rng(20261126)`.
+
+### Expected outputs
+
+A successful run ends with `31 of 31 essay numbers reproduce.` and exits 0. It rewrites these files under `output/`, and each should be byte-identical to the committed copy, so `git status` shows no changes afterwards:
+
+| File | Contents |
+|---|---|
+| `real_data_results.json` | Results of both tests on real history: flag rates, repeat rates, backtest, level correlation |
+| `simulation_results.json` | Simulation scoring: false-positive share, true-positive share and PPV for each test |
+| `exhibit1_backtest.csv` | Exhibit 1, the backtest by long-run trend |
+| `exhibit2_repeat.csv`, `exhibit2_repeat.svg` | Exhibit 2, the repeat-rate data and chart |
+| `noise_by_size.csv` | Level noise and the band it implies, by hospital size fifth |
+| `supplementary_simulated_100_hospitals.csv` | Supplementary table of 100 simulated hospitals |
+| `essay_numbers.md` | The checker's table of every essay number, the reproduced value and whether it matches |
+
+Two logs, `real_data_tests.log` and `simulations.log`, are also written there and are not tracked.
 
 ### Scripts
 
