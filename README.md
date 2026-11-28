@@ -69,6 +69,7 @@ A successful run ends with `31 of 31 essay numbers reproduce.` and exits 0. It r
 | `exhibit2_repeat.csv`, `exhibit2_repeat.svg` | Exhibit 2, the repeat-rate data and chart |
 | `noise_by_size.csv` | Level noise and the band it implies, by hospital size fifth |
 | `supplementary_simulated_100_hospitals.csv` | Supplementary table of 100 simulated hospitals |
+| `penalty_dollars.json`, `penalty_dollars_by_year.csv` | Companion page: statewide dollars over the target in flagged hospital-years, and the most OHCA could fine at 125% |
 | `essay_numbers.md` | The checker's table of every essay number, the reproduced value and whether it matches |
 
 Two logs, `real_data_tests.log` and `simulations.log`, are also written there and are not tracked.
@@ -82,6 +83,7 @@ Two logs, `real_data_tests.log` and `simulations.log`, are also written there an
 | `scripts/real_data_tests.py` | Applies both tests to every hospital-year. Also computes the repeat rates, the Exhibit 1 backtest, noise by size and level persistence. |
 | `scripts/simulations.py` | Scores the tests against simulated truth: 277 hospitals with baseline cost and Medi-Cal data, 4,000 draws. Builds the supplementary table of 100 simulated hospitals. |
 | `scripts/make_exhibit2.py` | Draws Exhibit 2 as a horizontal bar chart (`output/exhibit2_repeat.svg`) from `output/exhibit2_repeat.csv`. Standard library only. |
+| `scripts/penalty_dollars.py` | For the companion page: estimates OHCA's penalty base (spending above what the target allows) for every flagged hospital-year under both tests, and the most OHCA could fine at the top of its 0-125% penalty range. Writes statewide totals only. |
 | `scripts/check_essay_numbers.py` | Checks the essay's numbers against the outputs. |
 
 ## Essay numbers and where they come from
@@ -109,6 +111,18 @@ The scripts in this table are under `scripts/`, and the output files are under `
 | Supplementary table (not an exhibit), 100 simulated hospitals in a year: wrongly flagged, caught and PPV for each test | 28 / 16 / 37% vs 3 / 6 / 66% | `simulations.py` | `supplementary_simulated_100_hospitals.csv` |
 
 `output/essay_numbers.md` is the checker's full table: 31 of 31 numbers reproduce.
+
+## Companion page numbers: penalty dollars
+
+`scripts/penalty_dollars.py` produces the dollar figures on the essay's companion page. OHCA's Board voted in August 2026 for penalties of 0% to 125% of the "initially commensurate amount", the difference between what an entity spent and what it would have spent had it met the target (Board presentation: <https://hcai.ca.gov/document/august-2026-ohca-board-meeting-presentation/>; the regulation was still a draft as of November 2026). The script estimates that amount for each flagged hospital-year from the HCAI reports: one year above target growth for a one-year flag or a noise-band flag, and three years above target growth for a three-year-window flag.
+
+| Page number | Reproduced | Output |
+|---|---|---|
+| As proposed: the most OHCA could fine, $35 billion across 970 flagged hospital-years, about $4.4 billion a year | $35.1 billion; 970; $4.4 billion | `penalty_dollars.json` → `one_year_test` |
+| Fairer test: the most OHCA could fine, $22 billion across 190 flagged hospital-years, about $2.7 billion a year | $21.7 billion; 190; $2.7 billion | `penalty_dollars.json` → `fairer_test` |
+| Amounts over the target before the 125%: $28.1 billion as proposed, $17.4 billion under the fairer test | $28.1 billion; $17.4 billion | `base_usd_billions` |
+
+These are all-payer estimates for past years, not OHCA's per-payer figures or findings about any hospital. A fine requires a hospital to miss an approved performance improvement plan as well as the target, so most flagged years would never reach one.
 
 ## Definitions
 

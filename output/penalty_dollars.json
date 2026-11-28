@@ -1,0 +1,67 @@
+{
+ "years": [
+  "FY2017-18",
+  "FY2018-19",
+  "FY2019-20",
+  "FY2020-21",
+  "FY2021-22",
+  "FY2022-23",
+  "FY2023-24",
+  "FY2024-25"
+ ],
+ "ceiling": 1.25,
+ "one_year_test": {
+  "flagged_hospital_years": 970,
+  "base_usd": 28108654485,
+  "base_usd_billions": 28.1,
+  "max_fine_usd_billions": 35.1,
+  "max_fine_per_year_usd_billions": 4.4,
+  "base_by_year_usd_millions": [
+   2231,
+   3230,
+   1673,
+   5030,
+   7167,
+   2292,
+   2600,
+   3887
+  ],
+  "flagged_by_year": [
+   109,
+   128,
+   84,
+   163,
+   167,
+   85,
+   111,
+   123
+  ]
+ },
+ "fairer_test": {
+  "flagged_hospital_years": 190,
+  "base_usd": 17391048832,
+  "base_usd_billions": 17.4,
+  "max_fine_usd_billions": 21.7,
+  "max_fine_per_year_usd_billions": 2.7,
+  "base_by_year_usd_millions": [
+   225,
+   559,
+   688,
+   2170,
+   5923,
+   2962,
+   3413,
+   1451
+  ],
+  "flagged_by_year": [
+   5,
+   10,
+   16,
+   34,
+   49,
+   30,
+   26,
+   20
+  ]
+ }
+}
