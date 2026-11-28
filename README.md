@@ -140,6 +140,12 @@ These are all-payer estimates for past years, not OHCA's per-payer figures or fi
 - **Random-number stream.** The simulations use seed 20261126 on a stream that runs only these analyses. Simulated rates can therefore differ from the original analysis run in the third decimal place. Every rounded figure above reproduces.
 - **Kaiser excluded.** Kaiser hospitals are left out, because OHCA measures Kaiser as an integrated system.
 
+## Disclosure
+
+The author works for a California health system that owns hospitals, so OHCA's rules apply to that employer. Like most California hospital systems, it belongs to the California Hospital Association (CHA). The author is not on its government relations team, and this work doesn't speak for it. The analysis uses only public data and was done independently.
+
+CHA's October 2026 comment letter on the enforcement rules ([OHCA public comment file](https://hcai.ca.gov/document/spending-target-enforcement-regulations-public-comment/), Attachment 6) also asks OHCA to validate its measurement statistically and to measure over several years where one year isn't reliable. That is the only point where this work overlaps with it. This repository takes no position on CHA's other requests: all-payer measurement, more allowances for justified growth, and limits on penalties.
+
 ## License
 
 - **Code** (`scripts/`, `run_all.sh`): MIT. See `LICENSE`.
