@@ -128,4 +128,6 @@ The scripts in this table are under `scripts/`, and the output files are under `
 
 ## License
 
-MIT. See `LICENSE`.
+- **Code** (`scripts/`, `run_all.sh`): MIT. See `LICENSE`.
+- **Documentation and results** (this README, everything in `output/`, and the essay text): Creative Commons Attribution 4.0 International (CC BY 4.0). See `LICENSE-CC-BY-4.0.txt` or <https://creativecommons.org/licenses/by/4.0/>.
+- **Raw data** (`data/raw/`): these files are published by the California Department of Health Care Access and Information (HCAI) and the Department of Health Care Services (DHCS). They are included unchanged for reproducibility and remain under their publishers' terms. Neither license above applies to them.
