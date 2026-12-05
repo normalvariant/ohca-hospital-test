@@ -27,7 +27,8 @@ HQAF_VIII = RAW / "dhcs_hqaf" / "HQAF-VIII-Fee-Payment-Model-CY-2023-24.xlsx"
 
 NUM = ["DAY_PER", "BED_LIC", "NET_PT_REV", "OTH_OP_REV", "TOT_OP_EXP", "TOT_CAP_REV", "DIS_TOT", "GR_PT_REV", "GR_IP_TOT", "GR_OP_TOT", "DAY_TOT",
        "DAY_MCAL_TR", "DAY_MCAL_MC", "DISP_855"] + [f"NETRV_{p}_{t}" for p in ("THRD", "MCAR", "MCAL") for t in ("TR", "MC")] + \
-      [f"GR_{s}_{p}_{t}" for s in ("IP", "OP") for p in ("THRD", "MCAR", "MCAL") for t in ("TR", "MC")]
+      [f"GR_{s}_{p}_{t}" for s in ("IP", "OP") for p in ("THRD", "MCAR", "MCAL") for t in ("TR", "MC")] + \
+      [f"{k}_{p}_{t}" for k in ("DIS", "VIS") for p in ("THRD", "MCAR", "MCAL") for t in ("TR", "MC")]  # payer stays and visits (ohca_comparison.py)
 
 
 def read(f: str) -> pd.DataFrame:

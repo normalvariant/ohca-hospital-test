@@ -24,6 +24,7 @@ MANUAL = {  # no stable direct link recorded; download from these pages
     "hcai_case_mix/casemixindex_1996_2025.xlsx": "https://data.chhs.ca.gov/dataset/case-mix-index",
     "dhcs_hqaf/HQAF-VII-Fee-and-Payment-Model-CY-2022.xls": "https://www.dhcs.ca.gov/providers-partners/hospital-quality-assurance-fee-program-hqaf/",
     "dhcs_hqaf/HQAF-VIII-Fee-Payment-Model-CY-2023-24.xlsx": "https://www.dhcs.ca.gov/providers-partners/hospital-quality-assurance-fee-program-hqaf/",
+    "ohca_hospital_cost/Hospital-Cost-Data-Updated-June-2025.csv": "https://hcai.ca.gov/document/ohca-hospital-cost-data-set/",
 }
 
 

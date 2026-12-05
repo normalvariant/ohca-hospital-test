@@ -1,0 +1,106 @@
+{
+  "payer_split": {
+    "cmad": {
+      "n": 2274,
+      "hospitals": 310,
+      "median_growth": 1.84,
+      "within_hospital_sd": 10.3,
+      "lag1": -0.3,
+      "share_over_10pct": 0.36,
+      "flag_rate": 0.428,
+      "hospitals_flagged_at_least_once": 0.961
+    },
+    "commercial": {
+      "n": 2245,
+      "hospitals": 309,
+      "median_growth": 1.61,
+      "within_hospital_sd": 21.3,
+      "lag1": -0.26,
+      "share_over_10pct": 0.507,
+      "flag_rate": 0.45,
+      "hospitals_flagged_at_least_once": 0.974
+    },
+    "medicare": {
+      "n": 2269,
+      "hospitals": 309,
+      "median_growth": 1.4,
+      "within_hospital_sd": 16.0,
+      "lag1": -0.29,
+      "share_over_10pct": 0.45,
+      "flag_rate": 0.439,
+      "hospitals_flagged_at_least_once": 0.961
+    },
+    "medi_cal": {
+      "n": 2245,
+      "hospitals": 308,
+      "median_growth": 1.76,
+      "within_hospital_sd": 24.6,
+      "lag1": -0.25,
+      "share_over_10pct": 0.661,
+      "flag_rate": 0.469,
+      "hospitals_flagged_at_least_once": 0.984
+    },
+    "op_commercial": {
+      "n": 2134,
+      "hospitals": 296,
+      "median_growth": 5.29,
+      "within_hospital_sd": 24.8,
+      "lag1": -0.22,
+      "share_over_10pct": 0.608,
+      "flag_rate": 0.535,
+      "hospitals_flagged_at_least_once": 0.976
+    },
+    "op_medicare": {
+      "n": 2140,
+      "hospitals": 296,
+      "median_growth": 5.23,
+      "within_hospital_sd": 22.1,
+      "lag1": -0.21,
+      "share_over_10pct": 0.6,
+      "flag_rate": 0.546,
+      "hospitals_flagged_at_least_once": 0.973
+    },
+    "op_medi_cal": {
+      "n": 2139,
+      "hospitals": 294,
+      "median_growth": 5.0,
+      "within_hospital_sd": 28.1,
+      "lag1": -0.23,
+      "share_over_10pct": 0.7,
+      "flag_rate": 0.522,
+      "hospitals_flagged_at_least_once": 0.98
+    }
+  },
+  "ohca_file": {
+    "matched_hospital_years": 1406,
+    "discharge_correlation": 0.996,
+    "ohca_commercial_inpatient": {
+      "n": 1050,
+      "hospitals": 292,
+      "median_growth": 0.94,
+      "within_hospital_sd": 21.9,
+      "lag1": -0.31,
+      "share_over_10pct": 0.618,
+      "flag_rate": 0.444,
+      "hospitals_flagged_at_least_once": 0.925
+    },
+    "all_payer_same_rows": {
+      "n": 1049,
+      "hospitals": 292,
+      "median_growth": 1.99,
+      "within_hospital_sd": 9.4,
+      "lag1": -0.44,
+      "share_over_10pct": 0.399,
+      "flag_rate": 0.443,
+      "hospitals_flagged_at_least_once": 0.911
+    },
+    "growth_correlation": 0.083,
+    "flag_agreement": 0.558,
+    "flag_counts": {
+      "both": 234,
+      "ohca_only": 232,
+      "all_payer_only": 232,
+      "neither": 352
+    }
+  }
+}

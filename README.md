@@ -11,12 +11,13 @@ Both tests are applied to real history, and both are scored against simulated ho
 
 ## Data
 
-All inputs are public and included under `data/raw/` (7.8 MB). SHA-256 checksums are in `data/SHA256SUMS`.
+All inputs are public and included under `data/raw/`. SHA-256 checksums are in `data/SHA256SUMS`.
 
 | Folder | Files | Source |
 |---|---|---|
 | `hcai_annual_selected/` | `hadr-*.xls(x)`, FY2016-17 to FY2024-25 | HCAI Hospital Annual Financial Disclosure Report, selected data: <https://data.chhs.ca.gov/dataset/ea0c8ca9-023e-46a3-b95b-b9d4ab8ec195> (direct links in `scripts/download_data.py`) |
 | `hcai_case_mix/` | `casemixindex_1996_2025.xlsx` | HCAI Case Mix Index: <https://data.chhs.ca.gov/dataset/case-mix-index> |
+| `ohca_hospital_cost/` | `Hospital-Cost-Data-Updated-June-2025.csv` | OHCA Hospital Cost Data (updated June 2025), the hospital-level file behind OHCA's high-cost hospital work: commercial inpatient net patient revenue per case-mix-adjusted discharge, 2019 to 2023: <https://hcai.ca.gov/document/ohca-hospital-cost-data-set/>. Downloaded 5 December 2026; included unchanged except for the file name (the browser had added "-1"). Used only by `scripts/ohca_comparison.py`. |
 | `dhcs_hqaf/` | HQAF VII and VIII fee and payment models | DHCS Hospital Quality Assurance Fee program: <https://www.dhcs.ca.gov/providers-partners/hospital-quality-assurance-fee-program-hqaf/> |
 
 The HQAF files are used for one thing only: the public-hospital type. That type puts two district-run nonprofits into the "public: county/state" pooling group when each hospital's noise is pooled.
@@ -27,6 +28,8 @@ To fetch the HCAI files again and check them against the checksums, run `.venv/b
 
 - OHCA home page: <https://hcai.ca.gov/affordability/ohca/>
 - OHCA statutes and regulations, including the statewide spending target and its enforcement: <https://hcai.ca.gov/about/laws-regulations/#health-care-affordability>
+- OHCA hospital measurement methodology (April 2026), the payer-by-payer inpatient and outpatient measure: <https://hcai.ca.gov/document/hospital-measurement-methodology-april-2026/>
+- OHCA brief, Examining Hospital Inpatient and Outpatient Spending in California, 2022-2023: <https://hcai.ca.gov/document/examining-hospital-inpatient-and-outpatient-spending-in-california-2022-2023/>
 - OHCA draft Spending Target Performance Measurement Manual (dated 10/8/2026), which sets out how performance against the target is measured: <https://hcai.ca.gov/document/draft-text-of-spending-target-performance-measurement-manual-dated-10-8-2026/>
 
 ## Requirements
@@ -70,6 +73,7 @@ A successful run ends with `31 of 31 essay numbers reproduce.` and exits 0. It r
 | `noise_by_size.csv` | Level noise and the band it implies, by hospital size fifth |
 | `supplementary_simulated_100_hospitals.csv` | Supplementary table of 100 simulated hospitals |
 | `penalty_dollars.json`, `penalty_dollars_by_year.csv` | Companion page: statewide dollars over the target in flagged hospital-years, and the most OHCA could fine at 125% |
+| `ohca_comparison.json` | Companion page: the all-payer stand-in against OHCA's own commercial inpatient numbers (hospital by hospital) and against a payer split of the same HCAI reports |
 | `essay_numbers.md` | The checker's table of every essay number, the reproduced value and whether it matches |
 
 Two logs, `real_data_tests.log` and `simulations.log`, are also written there and are not tracked.
@@ -84,7 +88,25 @@ Two logs, `real_data_tests.log` and `simulations.log`, are also written there an
 | `scripts/simulations.py` | Scores the tests against simulated truth: 277 hospitals with baseline cost and Medi-Cal data, 4,000 draws. Builds the supplementary table of 100 simulated hospitals. |
 | `scripts/make_exhibit2.py` | Draws Exhibit 2 as a horizontal bar chart (`output/exhibit2_repeat.svg`) from `output/exhibit2_repeat.csv`. Standard library only. |
 | `scripts/penalty_dollars.py` | For the companion page: estimates OHCA's penalty base (spending above what the target allows) for every flagged hospital-year under both tests, and the most OHCA could fine at the top of its 0-125% penalty range. Writes statewide totals only. |
+| `scripts/ohca_comparison.py` | For the companion page: matches OHCA's Hospital Cost Data file (commercial inpatient revenue per case-mix-adjusted discharge, 2019-2023; `data/raw/ohca_hospital_cost/`) to the panel by hospital name and compares growth, bounce, bounce-back and flag rates with the all-payer stand-in. Also splits the stand-in by payer (commercial, Medicare, Medi-Cal). Run it separately: `python scripts/ohca_comparison.py`. |
 | `scripts/check_essay_numbers.py` | Checks the essay's numbers against the outputs. |
+
+## How the all-payer stand-in compares with payer-specific numbers
+
+OHCA measures each payer separately (commercial, Medicare, Medi-Cal) and inpatient and outpatient separately. Its case-mix and outpatient-intensity inputs come from restricted data, so this repository uses an all-payer stand-in. `scripts/ohca_comparison.py` (output `output/ohca_comparison.json`) checks how much that matters.
+
+Against OHCA's own hospital-level file (commercial inpatient revenue per case-mix-adjusted discharge), matched by name to 292 hospitals and 1,050 year-to-year changes:
+
+| | OHCA commercial inpatient | All-payer stand-in, same rows |
+|---|---|---|
+| Typical within-hospital bounce (median SD of year-demeaned growth) | 21.9 points | 9.4 points |
+| Bounce-back (lag-1 correlation of year-demeaned growth) | −0.31 | −0.44 |
+| Hospital-years above 3.5% | 44.4% | 44.3% |
+| Hospitals above 3.5% at least once (4 changes each at most) | 92.5% | 91.1% |
+
+Year-to-year growth on the two measures is nearly uncorrelated (r = 0.08), and they agree on which hospital-years exceed 3.5% 56% of the time.
+
+A payer split of the same public HCAI reports gives the same picture: the median within-hospital bounce is 10.3 points all-payer, against 21.3 (commercial), 16.0 (Medicare) and 24.6 (Medi-Cal), and 22 to 28 points for outpatient revenue per visit by payer (no intensity adjustment). Every series shows the same bounce-back, and the one-year test flags 43% to 55% of hospital-years on each.
 
 ## Essay numbers and where they come from
 
