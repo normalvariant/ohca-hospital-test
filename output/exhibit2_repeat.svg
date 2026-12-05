@@ -2,12 +2,12 @@
 <rect width="100%" height="100%" fill="white"/>
 <text x="16" y="26" font-size="15" font-weight="bold">A year over the target is less likely than other years to be followed by another</text>
 <text x="16" y="46" fill="#555">Share of years followed by a year over the target; 1,947 consecutive-year pairs, 295 hospitals, FY2017-18 to FY2024-25</text>
-<text x="16" y="92">Over the target (831 years)</text>
-<rect x="190" y="70" width="126.7" height="34" fill="#d08a1e"/>
-<text x="324.7" y="92" font-weight="bold">33%</text>
-<text x="16" y="152">Not over the target (1,116 years)</text>
-<rect x="190" y="130" width="194.1" height="34" fill="#7a8a99"/>
-<text x="392.1" y="152" font-weight="bold">51%</text>
-<text x="16" y="205" fill="#555">Pandemic years excluded: 31% vs 49%. Raw growth against the target (3.5%; 1.8% for Stanford Health Care).</text>
+<text x="16" y="92">Over the target (830 years)</text>
+<rect x="190" y="70" width="126.8" height="34" fill="#d08a1e"/>
+<text x="324.8" y="92" font-weight="bold">33%</text>
+<text x="16" y="152">Not over the target (1,117 years)</text>
+<rect x="190" y="130" width="193.6" height="34" fill="#7a8a99"/>
+<text x="391.6" y="152" font-weight="bold">51%</text>
+<text x="16" y="205" fill="#555">Pandemic years excluded: 31% vs 49%. Raw growth against the 3.5% target.</text>
 <text x="16" y="222" fill="#555">Source: author's analysis of HCAI annual hospital disclosure data.</text>
 </svg>

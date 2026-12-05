@@ -1,0 +1,17 @@
+test,fiscal_year,flagged_hospital_years,base_usd_millions,max_fine_usd_millions
+one_year_test,FY2017-18,109,2171,2713
+one_year_test,FY2018-19,128,3230,4037
+one_year_test,FY2019-20,83,1630,2038
+one_year_test,FY2020-21,163,5030,6287
+one_year_test,FY2021-22,167,7087,8858
+one_year_test,FY2022-23,85,2196,2745
+one_year_test,FY2023-24,111,2600,3250
+one_year_test,FY2024-25,123,3760,4700
+fairer_test,FY2017-18,5,225,282
+fairer_test,FY2018-19,10,559,699
+fairer_test,FY2019-20,16,688,860
+fairer_test,FY2020-21,34,2170,2713
+fairer_test,FY2021-22,48,5319,6648
+fairer_test,FY2022-23,29,2074,2593
+fairer_test,FY2023-24,26,3130,3912
+fairer_test,FY2024-25,20,1451,1813

@@ -4,7 +4,7 @@ This repository reproduces the numbers in an essay on California's Office of Hea
 
 With that split it compares two tests:
 
-- **OHCA's proposed one-year test.** A hospital fails any year its growth exceeds the target: 3.5%, or 1.8% for Stanford Health Care, which is on OHCA's high-cost list.
+- **OHCA's proposed one-year test.** A hospital fails any year its growth exceeds the 3.5% target. OHCA has given its seven high-cost hospitals lower targets, starting at 1.8% in 2026. This backtest applies the more lenient 3.5% to every hospital, including those seven, so it understates how often the proposed test would flag them.
 - **A fairer test.** It flags a year only when growth beats the target by more than 1.645 × √2 × the hospital's own level noise (one-sided 95%), or when three-year cumulative growth does.
 
 Both tests are applied to real history, and both are scored against simulated hospitals whose true trend is known.
@@ -69,6 +69,7 @@ A successful run ends with `31 of 31 essay numbers reproduce.` and exits 0. It r
 | `exhibit2_repeat.csv`, `exhibit2_repeat.svg` | Exhibit 2, the repeat-rate data and chart |
 | `noise_by_size.csv` | Level noise and the band it implies, by hospital size fifth |
 | `supplementary_simulated_100_hospitals.csv` | Supplementary table of 100 simulated hospitals |
+| `penalty_dollars.json`, `penalty_dollars_by_year.csv` | Companion page: statewide dollars over the target in flagged hospital-years, and the most OHCA could fine at 125% |
 | `essay_numbers.md` | The checker's table of every essay number, the reproduced value and whether it matches |
 
 Two logs, `real_data_tests.log` and `simulations.log`, are also written there and are not tracked.
@@ -82,6 +83,7 @@ Two logs, `real_data_tests.log` and `simulations.log`, are also written there an
 | `scripts/real_data_tests.py` | Applies both tests to every hospital-year. Also computes the repeat rates, the Exhibit 1 backtest, noise by size and level persistence. |
 | `scripts/simulations.py` | Scores the tests against simulated truth: 277 hospitals with baseline cost and Medi-Cal data, 4,000 draws. Builds the supplementary table of 100 simulated hospitals. |
 | `scripts/make_exhibit2.py` | Draws Exhibit 2 as a horizontal bar chart (`output/exhibit2_repeat.svg`) from `output/exhibit2_repeat.csv`. Standard library only. |
+| `scripts/penalty_dollars.py` | For the companion page: estimates OHCA's penalty base (spending above what the target allows) for every flagged hospital-year under both tests, and the most OHCA could fine at the top of its 0-125% penalty range. Writes statewide totals only. |
 | `scripts/check_essay_numbers.py` | Checks the essay's numbers against the outputs. |
 
 ## Essay numbers and where they come from
@@ -91,24 +93,36 @@ The scripts in this table are under `scripts/`, and the output files are under `
 | Essay number | Reproduced | Script | Output |
 |---|---|---|---|
 | 291 of 295 hospitals flagged at least once by the one-year test | 291 of 295 | `real_data_tests.py` | `real_data_results.json` → `hospitals_flagged_at_least_once.draft` |
-| 970 of 2,255 hospital-years flagged (43%) | 970 of 2,255 (43.0%) | `real_data_tests.py` | `flag_rates.draft` |
+| 969 of 2,255 hospital-years flagged (43%) | 969 of 2,255 (43.0%) | `real_data_tests.py` | `flag_rates.draft` |
 | 39% excluding the pandemic years | 556 of 1,412 (39.4%) | `real_data_tests.py` | `flag_rates_excl_pandemic_years.draft` |
 | 28 of 100 not-over hospitals wrongly flagged in a year (fairer test: about 3) | 27.7 / 2.9 | `simulations.py` | `simulation_results.json` → `scoring.rules["u_only \| …"].false_positive_share` |
 | 37% of one-year flags are right (fairer test: 66%) | 0.370 / 0.659 | `simulations.py` | `scoring.rules[…].ppv` |
 | 46% fail rate for a hospital 1 point under target | 46.2% (45% on non-pandemic years) | `real_data_tests.py` | `fail_1pt_under` |
 | 33% vs 51% over target again next year | 33.3% vs 51.1% | `real_data_tests.py` | `repeat` |
-| 831 over-target years, 1,947 consecutive-year pairs | 831; 1,947 | `real_data_tests.py` | `repeat.n_over`, `repeat.n_pairs` |
+| 830 over-target years, 1,947 consecutive-year pairs | 830; 1,947 | `real_data_tests.py` | `repeat.n_over`, `repeat.n_pairs` |
 | r = 0.94, year-to-year, for the level of revenue per adjusted stay | 0.939 | `real_data_tests.py` | `level_correlation.r` |
-| Fairer test flags 8% of hospital-years | 190 of 2,255 (8.4%) | `real_data_tests.py` | `flag_rates.comb` |
-| Fairer test catches 37 of 40 persistent overspenders (23 of 40 with the pandemic years set aside) | 37 of 40; 23 of 40 | `real_data_tests.py` | `exhibit1_backtest.over_by_1pt` |
-| Fairer test catches 26 of 29 hospitals more than 2 points over | 26 of 29 | `real_data_tests.py` | `exhibit1_backtest.over_by_2pt` |
+| Fairer test flags 8% of hospital-years | 188 of 2,255 (8.3%) | `real_data_tests.py` | `flag_rates.comb` |
+| Fairer test catches 36 of 39 persistent overspenders (23 of 39 with the pandemic years set aside) | 36 of 39; 23 of 39 | `real_data_tests.py` | `exhibit1_backtest.over_by_1pt` |
+| Fairer test catches 25 of 28 hospitals more than 2 points over | 25 of 28 | `real_data_tests.py` | `exhibit1_backtest.over_by_2pt` |
 | True overspenders caught in a single year: fairer test 6, one-year test 16 (of about 29) | 5.5 / 16.3 of 28.6 | `simulations.py` | `scoring.rules[…].true_positive_share` |
 | An 11-point band would be needed for the largest fifth of hospitals | 11.0 points | `real_data_tests.py` | `noise_by_size.csv`, last row |
-| Exhibit 1, the backtest by long-run trend: rows of 40 / 27 / 48 / 166 hospitals, flagged at least once 100 / 100 / 100 / 98% by the one-year test vs 93 / 63 / 31 / 26% by the fairer test | identical | `real_data_tests.py` | `exhibit1_backtest.csv` |
-| Exhibit 2, "A year over the target is less likely than other years to be followed by another": of 1,947 consecutive-year pairs at 295 hospitals, 33% of the 831 over-target years were followed by another year over, vs 51% of years not over (31% vs 49% with the pandemic years excluded) | identical | `real_data_tests.py`, `make_exhibit2.py` | `exhibit2_repeat.csv`, `exhibit2_repeat.svg` |
+| Exhibit 1, the backtest by long-run trend: rows of 39 / 28 / 48 / 166 hospitals, flagged at least once 100 / 100 / 100 / 98% by the one-year test vs 92 / 64 / 31 / 26% by the fairer test | identical | `real_data_tests.py` | `exhibit1_backtest.csv` |
+| Exhibit 2, "A year over the target is less likely than other years to be followed by another": of 1,947 consecutive-year pairs at 295 hospitals, 33% of the 830 over-target years were followed by another year over, vs 51% of years not over (31% vs 49% with the pandemic years excluded) | identical | `real_data_tests.py`, `make_exhibit2.py` | `exhibit2_repeat.csv`, `exhibit2_repeat.svg` |
 | Supplementary table (not an exhibit), 100 simulated hospitals in a year: wrongly flagged, caught and PPV for each test | 28 / 16 / 37% vs 3 / 6 / 66% | `simulations.py` | `supplementary_simulated_100_hospitals.csv` |
 
 `output/essay_numbers.md` is the checker's full table: 31 of 31 numbers reproduce.
+
+## Companion page numbers: penalty dollars
+
+`scripts/penalty_dollars.py` produces the dollar figures on the essay's companion page. OHCA's Board voted in August 2026 for penalties of 0% to 125% of the "initially commensurate amount", the difference between what an entity spent and what it would have spent had it met the target (Board presentation: <https://hcai.ca.gov/document/august-2026-ohca-board-meeting-presentation/>; the regulation was still a draft as of November 2026). The script estimates that amount for each flagged hospital-year from the HCAI reports: one year above target growth for a one-year flag or a noise-band flag, and three years above target growth for a three-year-window flag.
+
+| Page number | Reproduced | Output |
+|---|---|---|
+| As proposed: the most OHCA could fine, $35 billion across 969 flagged hospital-years, about $4.3 billion a year | $34.6 billion; 969; $4.3 billion | `penalty_dollars.json` → `one_year_test` |
+| Fairer test: the most OHCA could fine, $20 billion across 188 flagged hospital-years, about $2.4 billion a year | $19.5 billion; 188; $2.4 billion | `penalty_dollars.json` → `fairer_test` |
+| Amounts over the target before the 125%: $27.7 billion as proposed, $15.6 billion under the fairer test | $27.7 billion; $15.6 billion | `base_usd_billions` |
+
+These are all-payer estimates for past years, not OHCA's per-payer figures or findings about any hospital. A fine requires a hospital to miss an approved performance improvement plan as well as the target, so most flagged years would never reach one.
 
 ## Definitions
 
@@ -125,6 +139,12 @@ The scripts in this table are under `scripts/`, and the output files are under `
 - **Simulation assumptions.** The simulations assume normally distributed noise and a normal distribution of true trends.
 - **Random-number stream.** The simulations use seed 20261126 on a stream that runs only these analyses. Simulated rates can therefore differ from the original analysis run in the third decimal place. Every rounded figure above reproduces.
 - **Kaiser excluded.** Kaiser hospitals are left out, because OHCA measures Kaiser as an integrated system.
+
+## Disclosure
+
+The author works for a California health system that owns hospitals, so OHCA's rules apply to that employer. Like most California hospital systems, it belongs to the California Hospital Association (CHA). The author is not on its government relations team, and this work doesn't speak for it. The analysis uses only public data and was done independently.
+
+CHA's October 2026 comment letter on the enforcement rules ([OHCA public comment file](https://hcai.ca.gov/document/spending-target-enforcement-regulations-public-comment/), Attachment 6) also asks OHCA to validate its measurement statistically and to measure over several years where one year isn't reliable. That is the only point where this work overlaps with it. This repository takes no position on CHA's other requests: all-payer measurement, more allowances for justified growth, and limits on penalties.
 
 ## License
 

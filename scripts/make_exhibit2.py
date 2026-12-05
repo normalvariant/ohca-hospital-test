@@ -16,7 +16,7 @@ for i, (r, col) in enumerate(zip(rows, ("#d08a1e", "#7a8a99"))):
             f'<rect x="{X0}" y="{y}" width="{BW * s:.1f}" height="34" fill="{col}"/>',
             f'<text x="{X0 + BW * s + 8:.1f}" y="{y + 22}" font-weight="bold">{round(s * 100)}%</text>']
 xs = [round(float(r["Share, pandemic years excluded"]) * 100) for r in rows]
-svg += [f'<text x="16" y="205" fill="#555">Pandemic years excluded: {xs[0]}% vs {xs[1]}%. Raw growth against the target (3.5%; 1.8% for Stanford Health Care).</text>',
+svg += [f'<text x="16" y="205" fill="#555">Pandemic years excluded: {xs[0]}% vs {xs[1]}%. Raw growth against the 3.5% target.</text>',
         '<text x="16" y="222" fill="#555">Source: author\'s analysis of HCAI annual hospital disclosure data.</text>', "</svg>"]
 (OUT / "exhibit2_repeat.svg").write_text("\n".join(svg) + "\n")
 print("wrote", OUT / "exhibit2_repeat.svg")
