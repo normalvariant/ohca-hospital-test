@@ -18,24 +18,24 @@
  "study_hospitals": 295,
  "flag_rates": {
   "draft": {
-   "flagged": 970,
+   "flagged": 969,
    "of": 2255,
-   "share": 0.4302
+   "share": 0.4297
   },
   "fix1": {
-   "flagged": 101,
+   "flagged": 100,
    "of": 2255,
-   "share": 0.0448
+   "share": 0.0443
   },
   "fix2": {
-   "flagged": 116,
+   "flagged": 115,
    "of": 1641,
-   "share": 0.0707
+   "share": 0.0701
   },
   "comb": {
-   "flagged": 190,
+   "flagged": 188,
    "of": 2255,
-   "share": 0.0843
+   "share": 0.0834
   },
   "comb_xpan": {
    "flagged": 47,
@@ -50,14 +50,14 @@
    "share": 0.3938
   },
   "comb": {
-   "flagged": 91,
+   "flagged": 90,
    "of": 1412,
-   "share": 0.0644
+   "share": 0.0637
   }
  },
  "hospitals_flagged_at_least_once": {
   "draft": 291,
-  "fix1": 89,
+  "fix1": 88,
   "fix2": 72,
   "comb": 114,
   "comb_xpan": 38
@@ -68,12 +68,12 @@
  },
  "repeat": {
   "n_pairs": 1947,
-  "n_over": 831,
-  "n_over_unrounded_growth": 834,
-  "over_next_given_over": 0.3333,
-  "over_next_given_not": 0.5108,
-  "not_over_next": 0.6667,
-  "below_target_next": 0.6606,
+  "n_over": 830,
+  "n_over_unrounded_growth": 833,
+  "over_next_given_over": 0.3337,
+  "over_next_given_not": 0.5094,
+  "not_over_next": 0.6663,
+  "below_target_next": 0.6602,
   "xpan_n_pairs": 839,
   "xpan_over_next_given_over": 0.3067,
   "xpan_over_next_given_not": 0.4917
@@ -84,15 +84,15 @@
   "rows": [
    {
     "This year": "Over the target",
-    "Years": 831,
-    "Share followed by a year over the target": 0.3333,
+    "Years": 830,
+    "Share followed by a year over the target": 0.3337,
     "Years, pandemic years excluded": 300,
     "Share, pandemic years excluded": 0.3067
    },
    {
     "This year": "Not over the target",
-    "Years": 1116,
-    "Share followed by a year over the target": 0.5108,
+    "Years": 1117,
+    "Share followed by a year over the target": 0.5094,
     "Years, pandemic years excluded": 539,
     "Share, pandemic years excluded": 0.4917
    }
@@ -156,19 +156,19 @@
   "table": [
    {
     "True trend over the period": "More than 1 point a year over target",
-    "Hospitals": 40,
+    "Hospitals": 39,
     "OHCA proposed (flagged at least once)": 1.0,
-    "Fairer test (flagged at least once)": 0.925,
-    "Fairer test, pandemic years set aside": 0.575,
+    "Fairer test (flagged at least once)": 0.923,
+    "Fairer test, pandemic years set aside": 0.59,
     "Average flags, OHCA proposed": 4.6,
     "Average flags, fairer test": 2.2
    },
    {
     "True trend over the period": "0-1 point over",
-    "Hospitals": 27,
+    "Hospitals": 28,
     "OHCA proposed (flagged at least once)": 1.0,
-    "Fairer test (flagged at least once)": 0.63,
-    "Fairer test, pandemic years set aside": 0.148,
+    "Fairer test (flagged at least once)": 0.643,
+    "Fairer test, pandemic years set aside": 0.143,
     "Average flags, OHCA proposed": 3.9,
     "Average flags, fairer test": 1.0
    },
@@ -192,16 +192,16 @@
    }
   ],
   "over_by_1pt": {
-   "hospitals": 40,
-   "fairer_caught": 37,
-   "draft_caught": 40,
+   "hospitals": 39,
+   "fairer_caught": 36,
+   "draft_caught": 39,
    "fairer_caught_excl_pandemic": 23,
-   "mean_year_first_flag_fairer": 3.97
+   "mean_year_first_flag_fairer": 3.94
   },
   "over_by_2pt": {
-   "hospitals": 29,
-   "fairer_caught": 26,
-   "draft_caught": 29
+   "hospitals": 28,
+   "fairer_caught": 25,
+   "draft_caught": 28
   }
  }
 }

@@ -20,12 +20,13 @@ import noise_model
 import panel
 
 Z = 1.645
-STANFORD = "106430905"  # on OHCA's 2025 high-cost hospital list: 1.8% target in 2026
+TARGET = 3.5  # every hospital, every year. OHCA's seven high-cost hospitals get lower targets (from 1.8%)
+# starting in 2026; this backtest uses the more lenient 3.5% for all of them.
 PAN = ["FY2019-20", "FY2020-21", "FY2021-22"]  # pandemic years (growth ending in these fiscal years)
 
 
 def target_pct(f):
-    return 1.8 if f == STANFORD else 3.5
+    return TARGET
 
 
 def rules(glog, su, tg):
