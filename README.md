@@ -70,6 +70,7 @@ A successful run ends with `31 of 31 essay numbers reproduce.` and exits 0. It r
 | `noise_by_size.csv` | Level noise and the band it implies, by hospital size fifth |
 | `supplementary_simulated_100_hospitals.csv` | Supplementary table of 100 simulated hospitals |
 | `penalty_dollars.json`, `penalty_dollars_by_year.csv` | Companion page: statewide dollars over the target in flagged hospital-years, and the most OHCA could fine at 125% |
+| `ohca_comparison.json` | Companion page: the all-payer stand-in against OHCA's own commercial inpatient numbers (hospital by hospital) and against a payer split of the same HCAI reports |
 | `essay_numbers.md` | The checker's table of every essay number, the reproduced value and whether it matches |
 
 Two logs, `real_data_tests.log` and `simulations.log`, are also written there and are not tracked.
@@ -84,6 +85,7 @@ Two logs, `real_data_tests.log` and `simulations.log`, are also written there an
 | `scripts/simulations.py` | Scores the tests against simulated truth: 277 hospitals with baseline cost and Medi-Cal data, 4,000 draws. Builds the supplementary table of 100 simulated hospitals. |
 | `scripts/make_exhibit2.py` | Draws Exhibit 2 as a horizontal bar chart (`output/exhibit2_repeat.svg`) from `output/exhibit2_repeat.csv`. Standard library only. |
 | `scripts/penalty_dollars.py` | For the companion page: estimates OHCA's penalty base (spending above what the target allows) for every flagged hospital-year under both tests, and the most OHCA could fine at the top of its 0-125% penalty range. Writes statewide totals only. |
+| `scripts/ohca_comparison.py` | For the companion page: matches OHCA's Hospital Cost Data file (commercial inpatient revenue per case-mix-adjusted discharge, 2019-2023; `data/raw/ohca_hospital_cost/`) to the panel by hospital name and compares growth, bounce, bounce-back and flag rates with the all-payer stand-in. Also splits the stand-in by payer (commercial, Medicare, Medi-Cal). Run it separately: `python scripts/ohca_comparison.py`. |
 | `scripts/check_essay_numbers.py` | Checks the essay's numbers against the outputs. |
 
 ## Essay numbers and where they come from
